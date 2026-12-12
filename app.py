@@ -47,9 +47,9 @@ with st.form("reading"):
     selection = st.radio("만나고 싶은 인연", ["남자친구", "여자친구"], horizontal=True)
     left, right = st.columns(2)
     with left:
-        st.image(str(ROOT / "public/man.png"), width=125, caption="남자친구 예시")
+        st.image(str(ROOT / "man.png"), width=125, caption="남자친구 예시")
     with right:
-        st.image(str(ROOT / "public/woman.png"), width=125, caption="여자친구 예시")
+        st.image(str(ROOT / "woman.png"), width=125, caption="여자친구 예시")
     submitted = st.form_submit_button("인연 풀이 보기 ↗", type="primary", use_container_width=True)
 
 if submitted:
@@ -74,7 +74,7 @@ if "reading_result" in st.session_state:
         st.header(result["period"])
         picture, story = st.columns([1, 3])
         with picture:
-            st.image(str(ROOT / f"public/{result['partner']}.png"), caption="가상의 예시 인물")
+            st.image(str(ROOT / f"{result['partner']}.png"), caption="가상의 예시 인물")
         with story:
             st.subheader("그 사람의 분위기")
             st.write(result["person"])
